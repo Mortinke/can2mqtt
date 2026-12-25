@@ -146,7 +146,7 @@
   {
     "Index": "0016",
     "Sender": "180",
-    "Receiver": "6A0",
+    "Receiver": "401",
     "Unit": "°C",
     "Converter": "Dec",
     "Name": {
@@ -649,7 +649,7 @@
   },
   {
     "Index": "05BB",
-    "Sender": "301",
+    "Sender": "180",
     "Receiver": "6A0",
     "Unit": "",
     "Converter": "Default",
@@ -864,7 +864,7 @@
     "ReadOnly": false
   },
   {
-    "Index": "059C",
+    "Index": "0695",
     "Sender": "180",
     "Receiver": "6A0",
     "Unit": "Pa",
@@ -1131,11 +1131,11 @@
     "Index": "0929",
     "Sender": "180",
     "Receiver": "6A0",
-    "Unit": "KWh",
+    "Unit": "MWh",
     "Converter": "Default",
     "Name": {
-      "EN": "Heat Meter Boost Heating Day",
-      "DE": "Wärmemenge Notheizung Heizen Tag"
+      "EN": "Heat Meter Boost Heating Total",
+      "DE": "Wärmemenge Notheizung Heizen Summe"
     },
     "Description": {
       "EN": "",
@@ -1145,7 +1145,7 @@
       "EN": {},
       "DE": {}
     },
-    "MqttTopic": "/meter/boost/heat/day/KWh",
+    "MqttTopic": "/meter/boost/heat/total/MWh",
     "Default": "",
     "MinValue": null,
     "MaxValue": null,
@@ -1153,30 +1153,6 @@
   },
   {
     "Index": "0928",
-    "Sender": "180",
-    "Receiver": "6A0",
-    "Unit": "Wh",
-    "Converter": "Default",
-    "Name": {
-      "EN": "Heat Meter Boost Heating Day",
-      "DE": "Wärmemenge Notheizung Heizen Tag"
-    },
-    "Description": {
-      "EN": "",
-      "DE": ""
-    },
-    "Values": {
-      "EN": {},
-      "DE": {}
-    },
-    "MqttTopic": "/meter/boost/heat/day/Wh",
-    "Default": "",
-    "MinValue": null,
-    "MaxValue": null,
-    "ReadOnly": false
-  },
-  {
-    "Index": "0924",
     "Sender": "180",
     "Receiver": "6A0",
     "Unit": "KWh",
@@ -1200,14 +1176,14 @@
     "ReadOnly": false
   },
   {
-    "Index": "0925",
+    "Index": "0924",
     "Sender": "180",
     "Receiver": "6A0",
-    "Unit": "MWh",
+    "Unit": "KWh",
     "Converter": "Default",
     "Name": {
-      "EN": "Heat Meter Boost Heating Total",
-      "DE": "Wärmemenge Notheizung Heizen Summe"
+      "EN": "Heat Meter Boost DWH Total",
+      "DE": "Wärmemenge Notheizung Warmwasser Summe"
     },
     "Description": {
       "EN": "",
@@ -1217,7 +1193,31 @@
       "EN": {},
       "DE": {}
     },
-    "MqttTopic": "/meter/boost/heat/total/MWh",
+    "MqttTopic": "/meter/boost/dwh/total/KWh",
+    "Default": "",
+    "MinValue": null,
+    "MaxValue": null,
+    "ReadOnly": false
+  },
+  {
+    "Index": "0925",
+    "Sender": "180",
+    "Receiver": "6A0",
+    "Unit": "MWh",
+    "Converter": "Default",
+    "Name": {
+      "EN": "Heat Meter Boost DWH Total",
+      "DE": "Wärmemenge Notheizung Warmwasser Summe"
+    },
+    "Description": {
+      "EN": "",
+      "DE": ""
+    },
+    "Values": {
+      "EN": {},
+      "DE": {}
+    },
+    "MqttTopic": "/meter/boost/dwh/total/MWh",
     "Default": "",
     "MinValue": null,
     "MaxValue": null,
@@ -1272,7 +1272,7 @@
     "ReadOnly": false
   },
   {
-    "Index": "03B1",
+    "Index": "03B0",
     "Sender": "180",
     "Receiver": "6A0",
     "Unit": "KWh",
@@ -1296,7 +1296,7 @@
     "ReadOnly": false
   },
   {
-    "Index": "03B0",
+    "Index": "03B1",
     "Sender": "180",
     "Receiver": "6A0",
     "Unit": "MWh",
@@ -9395,7 +9395,7 @@
   },
   {
     "Index": "0016",
-    "Sender": "180",
+    "Sender": "680",
     "Receiver": "6A0",
     "Unit": "°C",
     "Converter": "Dec",
@@ -10118,7 +10118,7 @@
     "Sender": "180",
     "Receiver": "6A0",
     "Unit": "KW",
-    "Converter": "Cent",
+    "Converter": "Default",
     "Name": {
       "EN": "Motor Power",
       "DE": "Motorleistung"
@@ -10238,10 +10238,76 @@
     "Sender": "180",
     "Receiver": "6BC",
     "Unit": "",
-    "Converter": "Bool",
+    "Converter": "Custom",
     "Name": {
       "EN": "OperationStatus",
       "DE": "Betriebsstatus"
+    },
+    "Description": {
+      "EN": "Operation status",
+      "DE": "Betriebsstatus"
+    },
+    "Values": {
+      "EN": {
+        "0000": "Automatic",
+        "0001": "Automatic",
+        "0101": "Automatic",
+        "0401": "Automatic",
+        "0404": "Heat",
+        "0405": "Heat",
+        "0406": "Heat",        
+        "0407": "Heat",
+	"0504": "Heat",	
+	"0505": "Heat",	
+	"0506": "Heat",
+	"0507": "Heat",
+	"0010": "HotWater",
+        "0111": "HotWater",
+	"0412": "HotWater",
+	"0413": "HotWater",
+        "0513": "HotWater",
+        "0C23": "Defrost",
+        "3331": "Defrost",
+        "3363": "Defrost"
+      },
+      "DE": {
+        "0000": "Automatik",
+        "0001": "Automatik",
+        "0101": "Automatik",
+        "0401": "Automatik",
+        "0404": "Heizen", 
+	"0405": "Heizen",
+        "0406": "Heizen",
+        "0407": "Heizen",
+	"0504": "Heizen",
+	"0505": "Heizen",	
+	"0506": "Heizen",
+	"0507": "Heizen",
+        "0010": "Warmwasser",
+        "0111": "Warmwasser",
+        "0412": "Warmwasser",
+        "0413": "Warmwasser",
+        "0513": "Warmwasser",
+        "0C23": "Abtauen",
+	"3331": "Abtauen",
+	"3363": "Abtauen"
+      }
+    },
+    "MqttTopic": "/status/operationstatus",
+    "Default": "",
+    "MinValue": null,
+    "MaxValue": null,
+    "ReadOnly": true
+  },
+  {
+    "Index": "05A9",
+    "Sender": "180",
+    "Receiver": "6A0",
+    "Unit": "",
+    "Converter": "Default",
+    "Name": {
+      "EN": "Compressor",
+      "DE": "Verdichter"
     },
     "Description": {
       "EN": "",
@@ -10251,10 +10317,10 @@
       "EN": {},
       "DE": {}
     },
-    "MqttTopic": "/status/operationstatus",
+    "MqttTopic": "/manual/compressor/status",
     "Default": "",
     "MinValue": null,
     "MaxValue": null,
-    "ReadOnly": true
+    "ReadOnly": false
   }
 ]
